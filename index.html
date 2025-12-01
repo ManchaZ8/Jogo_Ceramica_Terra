@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cerâmica da Terra</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: "Press Start 2P", cursive;
+            background-color: transparent;
+            font-size: 40px;
+        }
+
+        /* -------------------- INTRO -------------------- */
+        #intro-black {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            opacity: 1;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 2s linear;
+        }
+
+        #btn-play {
+            opacity: 1;
+            pointer-events: all;
+            background-color: transparent;
+            border: none;
+            color: #fff;
+            text-shadow: 3px 3px #000;
+            font-size: 75px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: opacity 0.5s, transform 0.2s, color 0.2s;
+            padding: 20px;
+            font-family: "Press Start 2P";
+            z-index: 2001;
+        }
+
+        #btn-play:hover {
+            color: #d2691e;
+            transform: scale(1.1);
+        }
+
+        #intro-logo {
+            position: absolute;
+            width: 40%;
+            opacity: 0;
+            transition: opacity 2s linear;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        /* ------------------------------------------------ */
+
+        #background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 1s ease-in-out;
+            z-index: -1;
+            background-image: url("IMG/fundo.png");
+        }
+
+        #menu-container {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(-150%);
+        }
+
+        .descer-suave {
+            animation: descerAnime 1.5s ease forwards;
+        }
+
+        @keyframes descerAnime {
+            0% {
+                transform: translateY(-150%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0%);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 4px 4px #000;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 48px;
+            letter-spacing: 10px;
+        }
+
+        .text-btn {
+            background-color: transparent;
+            border: none;
+            color: #fff;
+            text-shadow: 3px 3px #000;
+            font-size: 24px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.2s, color 0.2s;
+            padding: 10px;
+            font-family: "Press Start 2P";
+        }
+
+        .text-btn:hover {
+            color: #d2691e;
+            transform: scale(1.2);
+        }
+
+        #black-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+            z-index: 900;
+        }
+
+        #controls-image-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            z-index: 1000;
+        }
+
+        #btn-fechar-controles {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+        }
+
+        #controls-image {
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .subir {
+            transform: translateY(-150%);
+        }
+
+        .visivel {
+            opacity: 1 !important;
+            pointer-events: all !important;
+        }
+
+        /* -------------------- NOVO: CONTROLE DE VOLUME -------------------- */
+        #volume-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            padding: 30px;
+            background-color: #555;
+            border: 8px solid #fff;
+            box-shadow: 10px 10px #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 1000;
+        }
+
+        #volume-panel.visivel {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #volume-panel h2 {
+            color: #fff;
+            text-shadow: 3px 3px #000;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #volume-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 20px;
+            background: #999;
+            outline: none;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+            cursor: pointer;
+            border: 2px solid #000;
+            border-radius: 0;
+        }
+
+        #volume-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            background: #d2691e;
+            cursor: pointer;
+            border: 4px solid #fff;
+            border-radius: 0;
+            box-shadow: 2px 2px #000;
+        }
+
+        #volume-range::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            background: #d2691e;
+            cursor: pointer;
+            border: 4px solid #fff;
+            border-radius: 0;
+            box-shadow: 2px 2px #000;
+        }
+
+        #btn-fechar-volume {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="intro-black">
+        <img id="intro-logo" src="IMG/VASO.png" alt="Logo do jogo" />
+
+        <button class="text-btn" id="btn-play">
+            PLAY
+        </button>
+    </div>
+
+    <div id="background-container"></div>
+    <div id="black-overlay"></div>
+
+    <div id="volume-panel">
+        <h2>Volume Geral</h2>
+        <input type="range" id="volume-range" min="0" max="1" step="0.05" value="1" />
+        <button class="text-btn" id="btn-fechar-volume">Voltar</button>
+    </div>
+
+    <div id="controls-image-container">
+        <button class="text-btn" id="btn-fechar-controles">Voltar</button>
+        <img id="controls-image" src="IMG/teclas.png" alt="Controles" />
+    </div>
+
+    <div id="menu-container">
+        <h1>Cerâmica da Terra</h1>
+        <button class="text-btn" id="btn-comecar">Começar</button>
+        <button class="text-btn" id="btn-volume">Volume</button>
+        <button class="text-btn" id="btn-controle">Controle</button>
+    </div>
+
+    <audio id="intro-music">
+        <source src="IMG/disc-channel-wii-fit-plus-soundtrack-wz6u40vres_9gOLKGVd.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="menu-music" loop>
+        <source src="IMG/Mii Maker ~ Editing a Mii (Gamepad) - Wii U System Music [nMQezqU-wxc].mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+        const introBlack = document.getElementById("intro-black");
+        const introLogo = document.getElementById("intro-logo");
+        const btnPlay = document.getElementById("btn-play");
+        const menuContainer = document.getElementById("menu-container");
+        const background = document.getElementById("background-container");
+        const overlay = document.getElementById("black-overlay");
+        const controls = document.getElementById("controls-image-container");
+        const btnFecharControles = document.getElementById("btn-fechar-controles");
+
+        const introMusic = document.getElementById("intro-music");
+        const menuMusic = document.getElementById("menu-music");
+
+        const volumePanel = document.getElementById("volume-panel");
+        const btnVolume = document.getElementById("btn-volume");
+        const btnFecharVolume = document.getElementById("btn-fechar-volume");
+        const volumeRange = document.getElementById("volume-range");
+
+        function adjustVolume(newVolume) {
+            introMusic.volume = newVolume;
+            menuMusic.volume = newVolume;
+        }
+
+        function trocarFundo() {
+            const imagens = ["IMG/fundo.png", "IMG/fundo2.png", "IMG/fundo3.png"];
+            let index = 0;
+            return function () {
+                const img = new Image();
+                img.src = imagens[index];
+                img.onload = () => {
+                    background.style.backgroundImage = `url('${imagens[index]}')`;
+                };
+                index = (index + 1) % imagens.length;
+            };
+        }
+        setInterval(trocarFundo(), 5000);
+
+        function playIntroMusic() {
+            introMusic.volume = volumeRange.value;
+            introMusic.play().catch(error => console.error("Erro ao tocar a música de introdução:", error));
+        }
+
+        function playMenuMusic() {
+            menuMusic.volume = volumeRange.value;
+            menuMusic.play().catch(error => console.error("Erro ao tocar a música do menu:", error));
+        }
+
+        function fadeOutMusic(audioElement, callback) {
+            let volume = audioElement.volume;
+            const fade = setInterval(() => {
+                volume -= 0.05;
+                if (volume <= 0) {
+                    volume = 0;
+                    audioElement.pause();
+                    clearInterval(fade);
+                    if (callback) callback();
+                }
+                audioElement.volume = volume;
+            }, 75);
+        }
+
+        function iniciarMenu() {
+            playMenuMusic();
+            introBlack.style.opacity = "0";
+
+            setTimeout(() => {
+                introBlack.style.display = "none";
+                menuContainer.classList.add("descer-suave");
+            }, 2000);
+        }
+
+        function animacaoLogo() {
+            setTimeout(() => introLogo.style.opacity = "1", 500);
+            setTimeout(() => introLogo.style.opacity = "0", 2500);
+
+            setTimeout(() => {
+                fadeOutMusic(introMusic, iniciarMenu);
+            }, 4500);
+        }
+
+        function iniciarIntro() {
+            btnPlay.style.opacity = "0";
+            btnPlay.style.pointerEvents = "none";
+            playIntroMusic();
+            setTimeout(animacaoLogo, 500);
+        }
+
+        window.onload = () => {
+            btnPlay.style.opacity = "1";
+            btnPlay.style.pointerEvents = "all";
+            adjustVolume(volumeRange.value);
+        };
+
+        btnPlay.onclick = iniciarIntro;
+
+        document.getElementById("btn-comecar").onclick = () => {
+            menuContainer.classList.add("subir");
+
+            setTimeout(() => {
+                overlay.classList.add("visivel");
+                fadeOutMusic(menuMusic);
+            }, 800);
+
+            // Adiciona o redirecionamento após a animação de fade
+            setTimeout(() => {
+                window.location.href = 'jogo/game.html';
+            }, 2300); // 800ms (espera inicial) + 1500ms (duração do fade do overlay)
+        };
+
+        /* ----------- corrigido: controle abre instantâneo ----------- */
+        document.getElementById("btn-controle").onclick = () => {
+            controls.classList.add("visivel"); // aparece na hora
+            menuContainer.classList.add("subir");
+        };
+
+        btnFecharControles.onclick = () => {
+            controls.classList.remove("visivel");
+            menuContainer.classList.remove("subir");
+        };
+        /* -------------------------------------------------------------- */
+
+        /* ----------- já estava correto (painel de volume) ----------- */
+        btnVolume.onclick = () => {
+            volumePanel.classList.add("visivel"); 
+            menuContainer.classList.add("subir");
+        };
+
+        btnFecharVolume.onclick = () => {
+            volumePanel.classList.remove("visivel");
+            menuContainer.classList.remove("subir");
+        };
+        /* -------------------------------------------------------------- */
+
+        volumeRange.oninput = (event) => {
+            const newVolume = parseFloat(event.target.value);
+            adjustVolume(newVolume);
+        };
+    </script>
+</body>
+</html>

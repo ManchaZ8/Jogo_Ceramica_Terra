@@ -1,0 +1,111 @@
+/* style.css */
+body {
+    margin: 0;
+    overflow: hidden; /* Essencial para esconder o conteúdo que está fora da viewport */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* --- CONFIGURAÇÃO DO FUNDO DINÂMICO --- */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: #222; /* Cor de fallback */
+    /* Transição suave para a mudança de fundo (dura 3 segundos) */
+    transition: background-image 3s ease-in-out, background-color 3s ease-in-out;
+    color: #fff;
+    font-family: "Public Pixel", monospace;
+    text-align: center;
+}
+/* --- CLASSES PARA AS IMAGENS DE FUNDO (Mudar o caminho/nome se necessário) --- */
+.fundo-1 {
+    background-image: url("img/fundo.png");
+}
+.fundo-2 {
+    background-image: url("img/fundo2.png");
+}
+.fundo-3 {
+    background-image: url("img/fundo3.png");
+}
+/* Adicione mais classes (.fundo-4, .fundo-5, etc.) se tiver mais imagens. */
+/* Container do Jogo para a Animação de "Câmera Subindo" */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    /* Esta transição controla a velocidade que o "mundo" se move para cima */
+    transition: transform 1.5s ease-in-out;
+}
+/* Estilo Básico de Todas as Telas */
+.game-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    /* Fundo semi-transparente para o menu se destacar */
+    background-color: rgba(0, 0, 0, 0.5);
+}
+/* Apenas a tela ativa é visível e clicável */
+.game-screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+/* Estilo da área de Jogo/Cutscene (Inicialmente, fora da tela, 100% abaixo) */
+#game-area {
+    transform: translateY(100vh);
+    background-color: transparent;
+}
+/* Estilo do Título */
+h1 {
+    font-size: 4em;
+    margin-bottom: 50px;
+    text-shadow: 4px 4px #000;
+}
+/* Estilo dos Botões Pixel Art */
+button {
+    font-family: "Public Pixel", monospace;
+    font-size: 1.5em;
+    padding: 15px 30px;
+    margin: 10px;
+    
+    /* REMOVIDO: border: 5px solid #fff; e border-radius: 15px; */
+    /* Substituído por BORDER-IMAGE para visual Pixel Art! */
+    
+    background-color: #444;
+    color: #fff;
+    cursor: pointer;
+    
+    /* Mantenha a box-shadow para o efeito de "profundidade" Pixel Art */
+    box-shadow: 4px 4px #000;
+    transition: background-color 0.2s, transform 0.1s;
+    
+    /* --- CONFIGURAÇÃO PIXEL ART ROUNDED BORDER --- */
+    /* 1. Define um espaço para a imagem da borda */
+    border: 15px solid transparent; 
+    
+    /* 2. Define a imagem, o corte (slice) e como ela se repete */
+    border-image-source: url("img/borda-pixel.png"); /* <--- CRIE ESTA IMAGEM! */
+    border-image-slice: 27; /* AJUSTE: Mude este número dependendo da altura da sua borda na imagem */
+    border-image-repeat: stretch;
+}
+button:hover {
+    background-color: #666;
+}
+button:active {
+    transform: translate(2px, 2px);
+    /* Ajusta o box-shadow na ativação para simular o "clique" */
+    box-shadow: 2px 2px #000; 
+}
+/* Classe para a animação de desaparecimento do menu (opacidade) */
+#main-menu.fade-out {
+    opacity: 0 !important;
+    transition: opacity 1.5s;
+}

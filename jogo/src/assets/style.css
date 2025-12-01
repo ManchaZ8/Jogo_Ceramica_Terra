@@ -1,0 +1,79 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: rgb(29, 29, 29);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  image-rendering: pixelated;
+  width: 3000;
+  height: 3000;
+  background-color: black;
+  box-shadow: 0 0 10px #180016a4, 0 0 20px #180016a4, 0 0 40px #180016a4,
+    0 0 80px #180016a4;
+  transition: all 0.3s ease-in-out;
+}
+
+#death-screen {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85); /* Fundo semi-transparente escuro */
+  color: white;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Garante que fique acima de tudo */
+  text-align: center;
+  font-size: 2em; /* Tamanho da fonte para "Game Over" */
+}
+
+#death-screen h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: red;
+  text-shadow: 2px 2px 5px rgba(255, 0, 0, 0.5);
+}
+
+#death-screen p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+}
+
+#restart-button {
+  padding: 15px 30px;
+  font-size: 1.5em;
+  background-color: #4caf50; /* Verde */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+#restart-button:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+#restart-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
